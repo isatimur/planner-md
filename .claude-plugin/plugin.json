@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "planner-md",
+  "displayName": "Planner",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into a printable planner, from one week to a whole year. Day, week, month, habit and goal pages in five themes, as one print-ready HTML file. Install: /plugin marketplace add isatimur/planner-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/planner-md/",
+  "repository": "https://github.com/isatimur/planner-md",
+  "license": "MIT",
+  "keywords": ["planner", "bullet-journal", "print", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

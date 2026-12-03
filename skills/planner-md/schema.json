@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/planner-md/main/schema/planner-md.schema.json",
+  "title": "Planner",
+  "description": "A date range, a theme and the pages to print. The engine turns it into planner pages: month, week, day, habit tracker, goals and notes.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The planner name, shown on the cover and in every footer." },
+    "subtitle": { "type": "string", "maxLength": 100, "description": "One line under the title on the cover." },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Sets month and weekday names. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "theme": { "enum": ["washi", "dotgrid", "academic", "linen", "bold"], "default": "washi" },
+    "paper": { "enum": ["a4", "a5", "letter", "half-letter"], "default": "a5" },
+    "binder": { "type": "boolean", "default": false, "description": "Leave a ring-binder punch margin and print guide rings." },
+    "booklet": { "type": "boolean", "default": false, "description": "Order the pages for a saddle-stitch booklet. Needs paper a5 or half-letter. Cannot be combined with binder." },
+    "weekStart": { "enum": ["monday", "sunday", "saturday"], "default": "monday" },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2200, "description": "Cover a whole calendar year. Use this alone, or use start." },
+    "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "First day, as YYYY-MM-DD. Needs one of end, weeks or months." },
+    "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Last day, as YYYY-MM-DD. At most 366 days after start." },
+    "weeks": { "type": "integer", "minimum": 1, "maximum": 52, "description": "Cover this many weeks from start." },
+    "months": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Cover this many months from start." },
+    "pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Which pages to print. Default: cover, month and a horizontal week page.",
+      "properties": {
+        "cover": { "type": "boolean", "default": true },
+        "month": { "type": "boolean", "default": true, "description": "A monthly overview with a week-number column." },
+        "week": { "enum": [false, "vertical", "horizontal"], "default": "horizontal", "description": "Horizontal: seven rows. Vertical: columns, with Saturday and Sunday sharing one." },
+        "day": { "enum": [true, false, "weekdays"], "default": false, "description": "A page for each day, or only Monday to Friday." },
+        "habits": { "type": "boolean", "default": false, "description": "A habit tracker for each month." },
+        "goals": { "type": "boolean", "default": false, "description": "One goal page for each entry in goals." },
+        "notes": {
+          "description": "Notes pages at the end: a number of pages, or an object with style and count.",
+          "oneOf": [
+            { "type": "integer", "minimum": 0, "maximum": 40 },
+            {
+              "type": "object",
+              "required": ["count"],
+              "additionalProperties": false,
+              "properties": {
+                "style": { "enum": ["dot", "lines", "grid"] },
+                "count": { "type": "integer", "minimum": 0, "maximum": 40 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dayStart": { "type": "integer", "minimum": 0, "maximum": 24, "default": 7, "description": "First hour on the day page schedule." },
+    "dayEnd": { "type": "integer", "minimum": 0, "maximum": 24, "default": 21, "description": "The hour where the schedule ends. At most 16 hours after dayStart." },
+    "habits": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 24 },
+      "description": "Habit names, one column each. Empty: six blank columns."
+    },
+    "goals": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "why": { "type": "string", "maxLength": 240 },
+          "due": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 80 } }
+        }
+      }
+    },
+    "holidays": {
+      "type": "array",
+      "maxItems": 400,
+      "description": "Days off. They show in the accent colour.",
+      "items": {
+        "type": "object",
+        "required": ["date", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "yearly": { "type": "boolean", "default": false, "description": "Repeat on the same day every year." }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": ["date", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Last day of an event that spans several days." },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 }
+        }
+      }
+    },
+    "countdown": {
+      "type": "object",
+      "required": ["date", "label"],
+      "additionalProperties": false,
+      "description": "Show \"N days to <label>\" on every week and day page until the date.",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "description": "Override the printed words. Keys: week, month, notes, priorities, schedule, todo, habits, goals, goal, why, steps, progress, dates, due, focus, countdown, countdownOne, countdownToday."
+    }
+  }
+}

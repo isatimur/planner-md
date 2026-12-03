@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner · Turn a short JSON file into a printable planner, from one week to a whole year.</title>
+<meta name="description" content="Turn a short JSON file into a printable planner, from one week to a whole year. Day, week, month, habit and goal pages in five themes. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/planner-md/">
+<meta name="theme-color" content="#f7f7f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planner">
+<meta property="og:description" content="Turn a short JSON file into a printable planner, from one week to a whole year.">
+<meta property="og:url" content="https://isatimur.github.io/planner-md/">
+<meta property="og:image" content="https://isatimur.github.io/planner-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Planner: Turn a short JSON file into a printable planner, from one week to a whole year. Three real planner pages in linen, washi and bold themes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="planner-md home">planner-md</a>
+    <nav aria-label="Sections">
+      <ul class="tabs">
+        <li class="t1"><a href="#how">How it works</a></li>
+        <li class="t2"><a href="#themes">Themes</a></li>
+        <li class="t3"><a href="#layouts">Layouts</a></li>
+        <li class="t4"><a href="#examples">Examples</a></li>
+        <li class="t5"><a href="#install">Install</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Planner · open-source agent skill</p>
+        <h1>Turn a short JSON file into a printable planner, <mark>from one week to a whole year.</mark></h1>
+        <p class="lede">Tell your coding agent what you need in plain words. It writes a small JSON file and renders day, week, month, habit and goal pages that you print at home.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/student-term-2027.html">Open a real planner</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/planner-md</code></p>
+      </div>
+      <div class="fan">
+        <a class="f1" href="examples/theme-linen.html"><img src="shots/linen-cover.jpg" width="728" height="1032" alt="A planner cover in the linen theme: bottle-green paper, a gold double frame and an italic title"></a>
+        <a class="f2" href="examples/theme-washi.html"><img src="shots/washi-month.jpg" width="728" height="1032" alt="A month page in the washi theme: indigo hairlines, Mincho numerals and a red stripe by the title"></a>
+        <a class="f3" href="examples/theme-bold.html"><img src="shots/bold-week.jpg" width="728" height="1033" alt="A week page in the bold theme: a black header block, lime numerals and thick square borders"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">One file in. A whole planner out.</h2>
+      <ul class="facts">
+        <li><b>Dates done right.</b> Real weeks, ISO week numbers, month and weekday names in your language, and your holidays and events on every page.</li>
+        <li><b>Seven kinds of page.</b> Month, week, day, habit tracker, goals, notes and a cover. Weeks run vertical or horizontal. Notes come as dots, lines or grid.</li>
+        <li><b>Four papers, two ways to bind.</b> A4, A5, Letter and half-letter. Add a ring-binder punch margin, or order the pages for a folded booklet.</li>
+        <li><b>Clickable on screen.</b> Month leads to week, week to day. Save as PDF and the links come along.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three steps, no layout work.</h2>
+      <div class="how-grid">
+        <div>
+          <blockquote class="ask">“Make me a February habit reset: six habits, a month page, horizontal weeks and a goal page. A5, dot grid.”</blockquote>
+          <ol class="steps">
+            <li><h3>You ask.</h3><p>Say what the planner covers and which pages you want. The agent asks only for what is missing.</p></li>
+            <li><h3>It writes the JSON.</h3><p>It checks the file, then shows your planner in every theme so you can pick one.</p></li>
+            <li><h3>You print.</h3><p>It renders one HTML file with page breaks. Print it, or save it as a PDF.</p></li>
+          </ol>
+        </div>
+        <div class="code" role="group" aria-label="An excerpt of examples/habit-reset.json">
+          <div class="bar"><i></i><i></i><i></i><span>habit-reset.json (excerpt)</span></div>
+<pre>{
+  <span class="k">"title"</span>: <span class="s">"February reset"</span>,
+  <span class="k">"theme"</span>: <span class="s">"dotgrid"</span>,
+  <span class="k">"paper"</span>: <span class="s">"a5"</span>,
+  <span class="k">"start"</span>: <span class="s">"2027-02-01"</span>,
+  <span class="k">"months"</span>: <span class="n">1</span>,
+  <span class="k">"pages"</span>: {
+    <span class="k">"month"</span>: <span class="n">true</span>,
+    <span class="k">"week"</span>: <span class="s">"horizontal"</span>,
+    <span class="k">"habits"</span>: <span class="n">true</span>,
+    <span class="k">"goals"</span>: <span class="n">true</span>,
+    <span class="k">"notes"</span>: { <span class="k">"style"</span>: <span class="s">"dot"</span>, <span class="k">"count"</span>: <span class="n">2</span> }
+  },
+  <span class="k">"habits"</span>: [<span class="s">"Water 2 litres"</span>, <span class="s">"Walk 20 min"</span>, …],
+  <span class="k">"events"</span>: [
+    { <span class="k">"date"</span>: <span class="s">"2027-02-14"</span>, <span class="k">"name"</span>: <span class="s">"Long walk"</span> }
+  ]
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="panel" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="eyebrow">Five themes</p>
+      <h2 id="themes-title">Each theme has its own type, grid and mood.</h2>
+      <p class="section-lede">Every image here is real output from the engine: cover, month, week and habit page. Open a theme to flip through the whole planner.</p>
+      <div class="theme-list">
+        <article class="theme theme-washi">
+          <div class="theme-meta">
+            <span class="swatch">washi</span>
+            <h3>Japanese stationery</h3>
+            <p>Indigo hairlines, Mincho numerals and one red seal stripe. Quiet and exact.</p>
+            <p class="fonts">Shippori Mincho + Zen Kaku Gothic</p>
+            <a class="open" href="examples/theme-washi.html">Open the planner</a>
+          </div>
+          <div class="set">
+            <a href="examples/theme-washi.html"><img src="shots/washi-cover.jpg" width="728" height="1032" loading="lazy" alt="Washi cover: white paper, a thin indigo rule, a red square seal and a Mincho title"></a>
+            <a href="examples/theme-washi.html"><img src="shots/washi-month.jpg" width="728" height="1032" loading="lazy" alt="Washi month page: hairline rows, weekend dates in soft indigo and week numbers in red"></a>
+            <a href="examples/theme-washi.html"><img src="shots/washi-week.jpg" width="728" height="1033" loading="lazy" alt="Washi week page: seven narrow columns ruled with pale lines"></a>
+            <a href="examples/theme-washi.html"><img src="shots/washi-habits.jpg" width="728" height="1033" loading="lazy" alt="Washi habit tracker: a column for each habit and a circle for each day of the month"></a>
+          </div>
+        </article>
+        <article class="theme theme-dotgrid">
+          <div class="theme-meta">
+            <span class="swatch">dotgrid</span>
+            <h3>Bullet-journal dots</h3>
+            <p>A dotted page, rounded cells, hand-lettered headings on a yellow highlighter swash.</p>
+            <p class="fonts">Caveat Brush + Nunito</p>
+            <a class="open" href="examples/theme-dotgrid.html">Open the planner</a>
+          </div>
+          <div class="set">
+            <a href="examples/theme-dotgrid.html"><img src="shots/dotgrid-cover.jpg" width="728" height="1032" loading="lazy" alt="Dot grid cover: a dotted page with a hand-lettered title on a yellow swash and teal circles"></a>
+            <a href="examples/theme-dotgrid.html"><img src="shots/dotgrid-month.jpg" width="728" height="1032" loading="lazy" alt="Dot grid month page: rounded date cells on a dotted page, weekends tinted teal"></a>
+            <a href="examples/theme-dotgrid.html"><img src="shots/dotgrid-week.jpg" width="728" height="1033" loading="lazy" alt="Dot grid week page: columns with teal hand-lettered numerals"></a>
+            <a href="examples/theme-dotgrid.html"><img src="shots/dotgrid-habits.jpg" width="728" height="1033" loading="lazy" alt="Dot grid habit tracker: teal circles with dotted row lines"></a>
+          </div>
+        </article>
+        <article class="theme theme-academic">
+          <div class="theme-meta">
+            <span class="swatch">academic</span>
+            <h3>University term diary</h3>
+            <p>Garamond small capitals, double rules, ruled cells and oxblood accents.</p>
+            <p class="fonts">EB Garamond + Source Sans</p>
+            <a class="open" href="examples/theme-academic.html">Open the planner</a>
+          </div>
+          <div class="set">
+            <a href="examples/theme-academic.html"><img src="shots/academic-cover.jpg" width="728" height="1032" loading="lazy" alt="Academic cover: a double black frame, a centred small-capitals title and an oxblood diamond"></a>
+            <a href="examples/theme-academic.html"><img src="shots/academic-month.jpg" width="728" height="1032" loading="lazy" alt="Academic month page: a fully ruled calendar grid under a heavy rule and a double rule"></a>
+            <a href="examples/theme-academic.html"><img src="shots/academic-week.jpg" width="728" height="1033" loading="lazy" alt="Academic week page: day columns with shaded headers and a pair of weekend boxes"></a>
+            <a href="examples/theme-academic.html"><img src="shots/academic-habits.jpg" width="728" height="1033" loading="lazy" alt="Academic habit tracker: small-capitals habit names and ruled rows"></a>
+          </div>
+        </article>
+        <article class="theme theme-linen">
+          <div class="theme-meta">
+            <span class="swatch">linen</span>
+            <h3>Luxe desk diary</h3>
+            <p>Woven stone paper, bottle-green ink, a double gold frame and italic numerals.</p>
+            <p class="fonts">Cormorant Garamond + Jost</p>
+            <a class="open" href="examples/theme-linen.html">Open the planner</a>
+          </div>
+          <div class="set">
+            <a href="examples/theme-linen.html"><img src="shots/linen-cover.jpg" width="728" height="1032" loading="lazy" alt="Linen cover: bottle-green woven paper, a gold frame, a gold diamond and a cream italic title"></a>
+            <a href="examples/theme-linen.html"><img src="shots/linen-month.jpg" width="728" height="1032" loading="lazy" alt="Linen month page: gold hairlines, italic date numerals and spaced capitals"></a>
+            <a href="examples/theme-linen.html"><img src="shots/linen-week.jpg" width="728" height="1033" loading="lazy" alt="Linen week page: gold-ruled columns and diamond check boxes"></a>
+            <a href="examples/theme-linen.html"><img src="shots/linen-habits.jpg" width="728" height="1033" loading="lazy" alt="Linen habit tracker: italic habit names and gold ringed circles"></a>
+          </div>
+        </article>
+        <article class="theme theme-bold">
+          <div class="theme-meta">
+            <span class="swatch">bold</span>
+            <h3>Loud productivity</h3>
+            <p>Black header blocks, lime highlights, condensed numerals and thick square borders.</p>
+            <p class="fonts">Anton + Archivo + Space Mono</p>
+            <a class="open" href="examples/theme-bold.html">Open the planner</a>
+          </div>
+          <div class="set">
+            <a href="examples/theme-bold.html"><img src="shots/bold-cover.jpg" width="728" height="1032" loading="lazy" alt="Bold cover: a black page, a huge lime circle and a condensed white title over a lime year tag"></a>
+            <a href="examples/theme-bold.html"><img src="shots/bold-month.jpg" width="728" height="1032" loading="lazy" alt="Bold month page: a black header block, a lime week column and thick cell borders"></a>
+            <a href="examples/theme-bold.html"><img src="shots/bold-week.jpg" width="728" height="1033" loading="lazy" alt="Bold week page: black day headers with lime numerals over grid-paper columns"></a>
+            <a href="examples/theme-bold.html"><img src="shots/bold-habits.jpg" width="728" height="1033" loading="lazy" alt="Bold habit tracker: black habit headers and square check boxes on lime-tinted weekends"></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="layouts" aria-labelledby="layouts-title">
+    <div class="wrap">
+      <p class="eyebrow">Layouts</p>
+      <h2 id="layouts-title">Print it the way you bind it.</h2>
+      <p class="section-lede">A4, A5, Letter or half-letter. Weeks start on Monday, Sunday or Saturday. Every page is a fixed box in millimetres, so what you see is what prints.</p>
+      <div class="feat-grid">
+        <figure class="feat">
+          <img src="shots/feature-day.jpg" width="1061" height="1373" loading="lazy" alt="A day page in the bold theme on US Letter: hours down the left, priorities, to-do boxes and notes on the right, and a countdown to release day">
+          <figcaption><b>Day pages</b>An hourly schedule, three priorities, a to-do list and notes. Weekdays only, if you like.</figcaption>
+        </figure>
+        <figure class="feat">
+          <img src="shots/feature-week-horizontal.jpg" width="728" height="1033" loading="lazy" alt="A horizontal week page in the dot grid theme: seven rows, one for each day, with space to write">
+          <figcaption><b>Horizontal weeks</b>Seven rows, one per day. Choose vertical columns instead, with Saturday and Sunday sharing one.</figcaption>
+        </figure>
+        <figure class="feat">
+          <img src="shots/feature-binder.jpg" width="728" height="1032" loading="lazy" alt="A week page in the linen theme with a wide left margin and six guide rings where the binder holes go">
+          <figcaption><b>Ring-binder margin</b>A punch margin on the binding side and light guide rings for the holes. Pages alternate left and right.</figcaption>
+        </figure>
+        <figure class="feat wide">
+          <img src="shots/feature-booklet.jpg" width="1456" height="1032" loading="lazy" alt="One printed side of a booklet in the academic theme: page 22 beside page 3 on a sheet twice as wide as a page">
+          <figcaption><b>Booklet printing</b>Two A5 pages on one A4 sheet, in saddle-stitch order. Print double-sided, fold, staple.</figcaption>
+        </figure>
+        <div class="order">
+          <h3>Fold and staple</h3>
+          <p>An eight-page booklet prints on two sheets, four sides:</p>
+          <ol>
+            <li><span>Sheet 1 front</span>8 | 1</li>
+            <li><span>Sheet 1 back</span>2 | 7</li>
+            <li><span>Sheet 2 front</span>6 | 3</li>
+            <li><span>Sheet 2 back</span>4 | 5</li>
+          </ol>
+          <p>The page count rounds up to a multiple of four, with blank pages at the end.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="panel" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="eyebrow">Examples</p>
+      <h2 id="examples-title">Five planners you can open now.</h2>
+      <p class="section-lede">All fictional. Open the planner, or read the JSON that made it.</p>
+      <ul class="ex-list">
+        <li class="ex">
+          <h3>Spring term 2027</h3>
+          <p>A second-year student’s term diary. Vertical weeks, a habit tracker, goal pages and grid notes, printed as an A5 booklet.</p>
+          <div class="chips"><span>academic</span><span>A5 booklet</span><span>23 pages</span></div>
+          <div class="links"><a href="examples/student-term-2027.html">Open</a><a href="https://github.com/isatimur/planner-md/blob/main/examples/student-term-2027.json">JSON</a></div>
+        </li>
+        <li class="ex">
+          <h3>February reset</h3>
+          <p>Twenty-eight days, six small habits. A month page, horizontal weeks, a tracker and one goal page.</p>
+          <div class="chips"><span>dotgrid</span><span>A5</span><span>10 pages</span></div>
+          <div class="links"><a href="examples/habit-reset.html">Open</a><a href="https://github.com/isatimur/planner-md/blob/main/examples/habit-reset.json">JSON</a></div>
+        </li>
+        <li class="ex">
+          <h3>Two-week sprint</h3>
+          <p>A work planner on US Letter. A day page for every weekday, and a countdown to release day.</p>
+          <div class="chips"><span>bold</span><span>Letter</span><span>15 pages</span></div>
+          <div class="links"><a href="examples/weekly-work-planner.html">Open</a><a href="https://github.com/isatimur/planner-md/blob/main/examples/weekly-work-planner.json">JSON</a></div>
+        </li>
+        <li class="ex">
+          <h3>Rowan and Mika</h3>
+          <p>Twenty-four weeks of wedding planning for a ring binder, with a punch margin, guide rings and a countdown to the day.</p>
+          <div class="chips"><span>linen</span><span>A5 binder</span><span>37 pages</span></div>
+          <div class="links"><a href="examples/wedding-countdown.html">Open</a><a href="https://github.com/isatimur/planner-md/blob/main/examples/wedding-countdown.json">JSON</a></div>
+        </li>
+        <li class="ex">
+          <h3>Twelve weeks strong</h3>
+          <p>A twelve-week fitness block on half-letter, weeks starting on Sunday, with a habit tracker for each month.</p>
+          <div class="chips"><span>washi</span><span>Half-letter</span><span>22 pages</span></div>
+          <div class="links"><a href="examples/fitness-12-week.html">Open</a><a href="https://github.com/isatimur/planner-md/blob/main/examples/fitness-12-week.json">JSON</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow">Install</p>
+      <h2 id="install-title">Add it to your agent, or run it by hand.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/planner-md
+/plugin install planner-md@planner-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/planner-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/planner-md render planner.json --out planner.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. The planner opens in any browser; print it with margins set to “None” and background graphics on.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">planner-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/planner-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

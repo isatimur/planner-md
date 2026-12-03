@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "planner-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a short JSON file into a printable planner, from one week to a whole year. Install via /plugin marketplace add isatimur/planner-md or npx skills add isatimur/planner-md.",
+  "plugins": [
+    {
+      "name": "planner-md",
+      "source": "./",
+      "description": "planner-md skill: a date range → JSON → validate → theme previews → one print-ready planner in HTML.",
+      "homepage": "https://isatimur.github.io/planner-md/",
+      "license": "MIT",
+      "keywords": ["planner", "bullet-journal", "print", "pdf", "agent-skill"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/planner-md/main/schema/planner-md.schema.json",
+  "title": "Two-week sprint",
+  "subtitle": "Harbour Studio · web team",
+  "theme": "bold",
+  "paper": "letter",
+  "lang": "en-GB",
+  "weekStart": "monday",
+  "start": "2027-05-03",
+  "weeks": 2,
+  "dayStart": 8,
+  "dayEnd": 19,
+  "pages": {
+    "cover": false,
+    "month": true,
+    "week": "horizontal",
+    "day": "weekdays",
+    "notes": { "style": "grid", "count": 2 }
+  },
+  "holidays": [{ "date": "2027-05-03", "name": "Bank holiday" }],
+  "events": [
+    { "date": "2027-05-04", "name": "Sprint planning" },
+    { "date": "2027-05-05", "name": "Design sync" },
+    { "date": "2027-05-07", "name": "Demo prep" },
+    { "date": "2027-05-12", "name": "Release day" },
+    { "date": "2027-05-14", "name": "Sprint review" },
+    { "date": "2027-05-14", "name": "Retro" }
+  ],
+  "countdown": { "date": "2027-05-12", "label": "release" }
+}

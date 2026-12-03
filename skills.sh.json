@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Planner",
+      "description": "Turn a short JSON file into a printable planner, from one week to a whole year.",
+      "skills": ["planner-md"]
+    }
+  ]
+}

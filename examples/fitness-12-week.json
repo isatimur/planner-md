@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/planner-md/main/schema/planner-md.schema.json",
+  "title": "Twelve weeks strong",
+  "subtitle": "Three lifts, two runs, one long walk",
+  "theme": "washi",
+  "paper": "half-letter",
+  "lang": "en-US",
+  "weekStart": "sunday",
+  "start": "2027-06-06",
+  "weeks": 12,
+  "pages": {
+    "cover": true,
+    "month": true,
+    "week": "vertical",
+    "habits": true,
+    "goals": true,
+    "notes": { "style": "dot", "count": 2 }
+  },
+  "habits": ["Train", "Steps 8k", "Protein", "Mobility", "Sleep 7 h"],
+  "goals": [
+    {
+      "title": "Run 5 km without stopping",
+      "why": "A clear test for week twelve.",
+      "due": "2027-08-28",
+      "steps": ["Run twice a week", "Add one long walk", "Do a 3 km test in week four", "Do a 4 km test in week eight", "Run the 5 km in week twelve"]
+    }
+  ],
+  "holidays": [
+    { "date": "2027-06-19", "name": "Juneteenth" },
+    { "date": "2027-07-04", "name": "Independence Day" }
+  ],
+  "events": [
+    { "date": "2027-06-27", "name": "Week 4 test run" },
+    { "date": "2027-07-25", "name": "Week 8 test run" },
+    { "date": "2027-08-28", "name": "The 5 km" }
+  ],
+  "countdown": { "date": "2027-08-28", "label": "the 5 km" }
+}

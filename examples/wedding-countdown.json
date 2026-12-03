@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/planner-md/main/schema/planner-md.schema.json",
+  "title": "Rowan and Mika",
+  "subtitle": "Wedding planner · the long way to September",
+  "theme": "linen",
+  "paper": "a5",
+  "binder": true,
+  "lang": "en",
+  "weekStart": "monday",
+  "start": "2027-04-05",
+  "end": "2027-09-19",
+  "pages": {
+    "cover": true,
+    "month": true,
+    "week": "vertical",
+    "goals": true,
+    "notes": { "style": "lines", "count": 3 }
+  },
+  "goals": [
+    {
+      "title": "Venue, food and music",
+      "why": "The big three. Once they are booked, the rest gets easier.",
+      "due": "2027-06-01",
+      "steps": ["Visit the three short-listed venues", "Pay the venue deposit", "Choose the caterer", "Book the band", "Confirm the date in writing"]
+    },
+    {
+      "title": "Guests and invitations",
+      "why": "A guest list we are both happy with, sent out in good time.",
+      "due": "2027-07-03",
+      "steps": ["Agree the guest list", "Collect addresses", "Order the invitations", "Post them", "Track replies"]
+    },
+    {
+      "title": "Days around the day",
+      "why": "Rest, family and a proper honeymoon.",
+      "due": "2027-09-17",
+      "steps": ["Book the honeymoon", "Plan the welcome dinner", "Arrange the morning-after brunch"]
+    }
+  ],
+  "events": [
+    { "date": "2027-04-17", "name": "Venue tasting" },
+    { "date": "2027-05-22", "name": "Cake tasting" },
+    { "date": "2027-06-26", "name": "Dress fitting" },
+    { "date": "2027-07-03", "name": "Post invitations" },
+    { "date": "2027-08-14", "name": "Final headcount" },
+    { "date": "2027-09-17", "name": "Rehearsal dinner" },
+    { "date": "2027-09-18", "name": "The wedding" }
+  ],
+  "countdown": { "date": "2027-09-18", "label": "the wedding" }
+}

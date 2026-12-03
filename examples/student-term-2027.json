@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/planner-md/main/schema/planner-md.schema.json",
+  "title": "Spring term 2027",
+  "subtitle": "Marlowe Hall · second year · History and Archaeology",
+  "theme": "academic",
+  "paper": "a5",
+  "booklet": true,
+  "lang": "en-GB",
+  "weekStart": "monday",
+  "start": "2027-01-11",
+  "end": "2027-03-26",
+  "pages": {
+    "cover": true,
+    "month": true,
+    "week": "vertical",
+    "habits": true,
+    "goals": true,
+    "notes": { "style": "grid", "count": 3 }
+  },
+  "habits": ["Read 30 min", "Revise notes", "Library hour", "Walk outside", "Asleep by 23:00"],
+  "goals": [
+    {
+      "title": "Finish the research essay",
+      "why": "It counts for a third of the module mark, and the draft is due before reading week.",
+      "due": "2027-02-12",
+      "steps": ["Pick three primary sources", "Outline the argument", "Write the first draft", "Ask Ines to read it", "Fix the footnotes", "Hand it in"]
+    },
+    {
+      "title": "Keep a steady routine",
+      "why": "Sleep, meals and a walk each day. Everything else goes better.",
+      "due": "2027-03-26",
+      "steps": ["Set a fixed wake-up time", "Plan Sunday meals", "Block library hours"]
+    }
+  ],
+  "holidays": [{ "date": "2027-03-26", "name": "Good Friday" }],
+  "events": [
+    { "date": "2027-01-29", "name": "Essay 1 due" },
+    { "date": "2027-02-12", "name": "Draft due" },
+    { "date": "2027-02-15", "end": "2027-02-19", "name": "Reading week" },
+    { "date": "2027-03-04", "name": "Midterm test" },
+    { "date": "2027-03-18", "name": "Group talk" },
+    { "date": "2027-03-24", "name": "Term ends" }
+  ],
+  "countdown": { "date": "2027-03-04", "label": "the midterm" }
+}
